@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>يونس 🌙</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%237c9e87'/><text y='.9em' font-size='70' x='12'>🌙</text></svg>">
+<link rel="apple-touch-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%237c9e87'/><text y='.9em' font-size='70' x='12'>🌙</text></svg>">
+<meta name="apple-mobile-web-app-title" content="يونس">
+<meta name="theme-color" content="#7c9e87">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg: #fdf6ee;
+    --card: #ffffff;
+    --primary: #7c9e87;
+    --primary-light: #e8f2eb;
+    --accent: #e8a87c;
+    --accent-light: #fdf0e6;
+    --text: #3a3228;
+    --text-muted: #9e8e82;
+    --border: #ede5da;
+    --sleep: #8b9fd4;
+    --sleep-light: #eef0fa;
+    --feed: #d48b8b;
+    --feed-light: #faeee e;
+    --food: #7cbfa8;
+    --food-light: #e6f5f0;
+    --play: #d4b86a;
+    --play-light: #faf4e0;
+    --shadow: 0 2px 12px rgba(100,80,60,0.08);
+  }
+
+  body {
+    font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding-bottom: 80px;
+  }
+
+  /* Header */
+  .header {
+    background: var(--primary);
+    padding: 20px 16px 16px;
+    text-align: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  .header h1 { color: white; font-size: 22px; font-weight: 800; }
+  .header .date { color: rgba(255,255,255,0.8); font-size: 13px; margin-top: 2px; }
+
+  /* Tabs */
+  .tabs {
+    display: flex;
+    background: white;
+    border-bottom: 2px solid var(--border);
+    overflow-x: auto;
+    position: sticky;
+    top: 68px;
+    z-index: 99;
+  }
+  .tab {
+    flex: 1;
+    min-width: 70px;
+    padding: 12px 8px;
+    text-align: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    transition: all 0.2s;
+    
+    background: none;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+  }
+  .tab .tab-icon { font-size: 18px; display: block; margin-bottom: 2px; }
+  .tab.active { color: var(--primary); border-bottom-color: var(--primary); }
+
+  /* Pages */
+  .page { display: none; padding: 16px; }
+  .page.active { display: block; }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 16px;
+    margin-bottom: 12px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+  .card-title {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Form elements */
+  .form-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .form-label { font-size: 13px; color: var(--text-muted); min-width: 60px; }
+  input[type="time"], input[type="text"], input[type="number"], select, textarea {
+    
+    border: 1.5px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 12px;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--bg);
+    outline: none;
+    transition: border 0.2s;
+  }
+  input[type="time"]:focus, input[type="text"]:focus, input[type="number"]:focus, select:focus, textarea:focus {
+    border-color: var(--primary);
+  }
+  input[type="time"] { width: 120px; }
+  input[type="text"] { flex: 1; }
+  textarea { width: 100%; resize: none; height: 70px; }
+
+  .btn {
+    
+    padding: 9px 18px;
+    border-radius: 10px;
+    border: none;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .btn-primary { background: var(--primary); color: white; }
+  .btn-primary:hover { background: #6a8c74; }
+  .btn-accent { background: var(--accent); color: white; }
+  .btn-sm { padding: 5px 12px; font-size: 12px; }
+  .btn-danger { background: #e88080; color: white; }
+
+  /* Entries list */
+  .entry {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 12px;
+    background: var(--bg);
+    border-radius: 10px;
+    margin-bottom: 6px;
+    font-size: 13px;
+  }
+  .entry-info { flex: 1; }
+  .entry-time { font-weight: 700; color: var(--primary); font-size: 14px; }
+  .entry-detail { color: var(--text-muted); font-size: 12px; margin-top: 2px; }
+  .entry-delete { background: none; border: none; color: #ccc; font-size: 16px; cursor: pointer; padding: 4px; }
+  .entry-delete:hover { color: #e88080; }
+
+  /* Sleep specific */
+  .sleep-summary {
+    background: var(--sleep-light);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-around;
+    text-align: center;
+  }
+  .sleep-stat { }
+  .sleep-stat .num { font-size: 22px; font-weight: 800; color: var(--sleep); }
+  .sleep-stat .lbl { font-size: 11px; color: var(--text-muted); }
+
+  /* Feed specific */
+  .feed-entry { background: var(--feed-light); }
+
+  /* Food suggestions */
+  .ingredients-area { margin-bottom: 12px; }
+  .tag-input-row { display: flex; gap: 8px; margin-bottom: 8px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+  .tag {
+    background: var(--food-light);
+    border: 1px solid var(--food);
+    color: var(--food);
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  .tag-x { cursor: pointer; font-size: 14px; color: var(--food); }
+
+  .meal-card {
+    background: var(--food-light);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 8px;
+    border-right: 4px solid var(--food);
+  }
+  .meal-name { font-weight: 700; font-size: 14px; color: var(--food); margin-bottom: 4px; }
+  .meal-desc { font-size: 13px; color: var(--text); margin-bottom: 4px; }
+  .meal-ingredients { font-size: 11px; color: var(--text-muted); }
+
+  /* Play suggestions */
+  .play-filter { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .filter-btn {
+    
+    padding: 6px 14px;
+    border-radius: 20px;
+    border: 1.5px solid var(--border);
+    background: white;
+    font-size: 12px;
+    cursor: pointer;
+    color: var(--text-muted);
+    transition: all 0.2s;
+  }
+  .filter-btn.active { background: var(--play); border-color: var(--play); color: white; }
+
+  .play-card {
+    background: var(--play-light);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 8px;
+    border-right: 4px solid var(--play);
+  }
+  .play-name { font-weight: 700; font-size: 14px; color: #b8942a; margin-bottom: 4px; }
+  .play-desc { font-size: 13px; color: var(--text); margin-bottom: 6px; }
+  .play-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+  .play-tag {
+    background: white;
+    border: 1px solid #e8d49a;
+    color: #b8942a;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 11px;
+  }
+
+  /* Today summary */
+  .summary-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .summary-box {
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+  }
+  .summary-box .s-icon { font-size: 24px; margin-bottom: 4px; }
+  .summary-box .s-num { font-size: 20px; font-weight: 800; }
+  .summary-box .s-lbl { font-size: 11px; color: var(--text-muted); }
+  .box-sleep { background: var(--sleep-light); }
+  .box-feed { background: var(--feed-light); }
+  .box-food { background: var(--food-light); }
+  .box-play { background: var(--play-light); }
+
+  .empty-state {
+    text-align: center;
+    padding: 30px 16px;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+  .empty-state .e-icon { font-size: 36px; margin-bottom: 8px; }
+
+  /* Bottom nav feel */
+  .section-header {
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+    margin-top: 4px;
+  }
+
+  .divider { height: 1px; background: var(--border); margin: 12px 0; }
+
+  .note-input { width: 100%; }
+
+  select { flex: 1; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h1>🌙 يونس</h1>
+  <div class="date" id="todayDate"></div>
+</div>
+
+<div class="tabs">
+  <button class="tab active" onclick="switchTab('summary')">
+    <span class="tab-icon">📊</span>اليوم
+  </button>
+  <button class="tab" onclick="switchTab('sleep')">
+    <span class="tab-icon">😴</span>النوم
+  </button>
+  <button class="tab" onclick="switchTab('feed')">
+    <span class="tab-icon">🤱</span>الرضاعة
+  </button>
+  <button class="tab" onclick="switchTab('food')">
+    <span class="tab-icon">🥣</span>الأكل
+  </button>
+  <button class="tab" onclick="switchTab('play')">
+    <span class="tab-icon">🧸</span>اللعب
+  </button>
+</div>
+
+<!-- SUMMARY PAGE -->
+<div class="page active" id="page-summary">
+  <div class="summary-grid">
+    <div class="summary-box box-sleep">
+      <div class="s-icon">😴</div>
+      <div class="s-num" id="sum-sleep">-</div>
+      <div class="s-lbl">ساعات نوم</div>
+    </div>
+    <div class="summary-box box-feed">
+      <div class="s-icon">🤱</div>
+      <div class="s-num" id="sum-feed">-</div>
+      <div class="s-lbl">رضعة</div>
+    </div>
+    <div class="summary-box box-food">
+      <div class="s-icon">🥣</div>
+      <div class="s-num" id="sum-food">-</div>
+      <div class="s-lbl">وجبة</div>
+    </div>
+    <div class="summary-box box-play">
+      <div class="s-icon">🧸</div>
+      <div class="s-num" id="sum-play">-</div>
+      <div class="s-lbl">لعبة</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📝 آخر الإدخالات</div>
+    <div id="recent-entries">
+      <div class="empty-state"><div class="e-icon">✨</div>ابدئي بتسجيل يوم يونس!</div>
+    </div>
+  </div>
+</div>
+
+<!-- SLEEP PAGE -->
+<div class="page" id="page-sleep">
+  <div class="card">
+    <div class="card-title">😴 تسجيل نوم</div>
+    <div class="form-row">
+      <span class="form-label">النوع</span>
+      <select id="sleep-type">
+        <option value="ليلي">نوم ليلي</option>
+        <option value="قيلولة">قيلولة</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <span class="form-label">نام</span>
+      <input type="time" id="sleep-start">
+    </div>
+    <div class="form-row">
+      <span class="form-label">صحى</span>
+      <input type="time" id="sleep-end">
+    </div>
+    <div class="form-row">
+      <span class="form-label">ملاحظة</span>
+      <input type="text" id="sleep-note" placeholder="مثلاً: اتقلب كتير...">
+    </div>
+    <button class="btn btn-primary" onclick="addSleep()">+ إضافة</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">📊 ملخص اليوم</div>
+    <div class="sleep-summary">
+      <div class="sleep-stat">
+        <div class="num" id="total-sleep-hours">0</div>
+        <div class="lbl">إجمالي ساعات</div>
+      </div>
+      <div class="sleep-stat">
+        <div class="num" id="nap-count">0</div>
+        <div class="lbl">قيلولة</div>
+      </div>
+      <div class="sleep-stat">
+        <div class="num" id="night-sleep">0</div>
+        <div class="lbl">نوم ليلي (ساعة)</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🗒️ السجل</div>
+    <div id="sleep-list"><div class="empty-state"><div class="e-icon">😴</div>لا يوجد تسجيل بعد</div></div>
+  </div>
+</div>
+
+<!-- FEED PAGE -->
+<div class="page" id="page-feed">
+  <div class="card">
+    <div class="card-title">🤱 تسجيل رضعة</div>
+    <div class="form-row">
+      <span class="form-label">الوقت</span>
+      <input type="time" id="feed-time">
+    </div>
+    <div class="form-row">
+      <span class="form-label">المدة</span>
+      <input type="number" id="feed-duration" placeholder="دقيقة" style="width:90px">
+      <span style="font-size:13px;color:var(--text-muted)">دقيقة</span>
+    </div>
+    <div class="form-row">
+      <span class="form-label">الجانب</span>
+      <select id="feed-side">
+        <option value="يمين">يمين</option>
+        <option value="يسار">يسار</option>
+        <option value="الاثنين">الاثنين</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <span class="form-label">ملاحظة</span>
+      <input type="text" id="feed-note" placeholder="مثلاً: عض...">
+    </div>
+    <button class="btn btn-primary" style="background:var(--feed)" onclick="addFeed()">+ إضافة</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🗒️ السجل</div>
+    <div id="feed-list"><div class="empty-state"><div class="e-icon">🤱</div>لا يوجد تسجيل بعد</div></div>
+  </div>
+</div>
+
+<!-- FOOD PAGE -->
+<div class="page" id="page-food">
+  <div class="card">
+    <div class="card-title">🥣 تسجيل وجبة</div>
+    <div class="form-row">
+      <span class="form-label">الوقت</span>
+      <input type="time" id="food-time">
+    </div>
+    <div class="form-row">
+      <span class="form-label">الوجبة</span>
+      <input type="text" id="food-name" placeholder="مثلاً: هريسة بطاطس وجزر">
+    </div>
+    <div class="form-row">
+      <span class="form-label">الكمية</span>
+      <select id="food-amount">
+        <option value="أكل كله">أكل كله ✅</option>
+        <option value="أكل نص">أكل نص 🆗</option>
+        <option value="أكل شوية">أكل شوية ⚠️</option>
+        <option value="رفض يأكل">رفض يأكل ❌</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <span class="form-label">ملاحظة</span>
+      <input type="text" id="food-note" placeholder="ردة فعله...">
+    </div>
+    <button class="btn btn-primary" style="background:var(--food)" onclick="addFood()">+ إضافة</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">💡 اقتراحات وجبات</div>
+    <div class="ingredients-area">
+      <div class="section-header">المكونات المتاحة عندي</div>
+      <div class="tag-input-row">
+        <input type="text" id="ing-input" placeholder="أضيفي مكون..." onkeydown="if(event.key==='Enter')addIngredient()">
+        <button class="btn btn-accent btn-sm" onclick="addIngredient()">إضافة</button>
+      </div>
+      <div class="tags" id="ingredients-tags"></div>
+      <button class="btn btn-primary btn-sm" onclick="suggestMeals()">🔍 اقترح وجبات</button>
+    </div>
+    <div id="meal-suggestions"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🗒️ السجل</div>
+    <div id="food-list"><div class="empty-state"><div class="e-icon">🥣</div>لا يوجد تسجيل بعد</div></div>
+  </div>
+</div>
+
+<!-- PLAY PAGE -->
+<div class="page" id="page-play">
+  <div class="card">
+    <div class="card-title">🧸 تسجيل لعبة</div>
+    <div class="form-row">
+      <span class="form-label">الوقت</span>
+      <input type="time" id="play-time">
+    </div>
+    <div class="form-row">
+      <span class="form-label">اللعبة</span>
+      <input type="text" id="play-name" placeholder="مثلاً: لعب بالمكعبات">
+    </div>
+    <div class="form-row">
+      <span class="form-label">المدة</span>
+      <input type="number" id="play-duration" placeholder="دقيقة" style="width:90px">
+      <span style="font-size:13px;color:var(--text-muted)">دقيقة</span>
+    </div>
+    <div class="form-row">
+      <span class="form-label">ملاحظة</span>
+      <input type="text" id="play-note" placeholder="ردة فعله...">
+    </div>
+    <button class="btn btn-primary" style="background:var(--play);color:#3a3228" onclick="addPlay()">+ إضافة</button>
+  </div>
+
+  <div class="card">
+    <div class="card-title">💡 ألعاب تفاعلية مناسبة ليونس (١٠ شهور)</div>
+    <div class="play-filter">
+      <button class="filter-btn active" onclick="filterPlay('all', this)">الكل</button>
+      <button class="filter-btn" onclick="filterPlay('حركي', this)">حركي</button>
+      <button class="filter-btn" onclick="filterPlay('حسي', this)">حسي</button>
+      <button class="filter-btn" onclick="filterPlay('لغوي', this)">لغوي</button>
+      <button class="filter-btn" onclick="filterPlay('إدراكي', this)">إدراكي</button>
+    </div>
+    <div id="play-suggestions"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-title">🗒️ السجل</div>
+    <div id="play-list"><div class="empty-state"><div class="e-icon">🧸</div>لا يوجد تسجيل بعد</div></div>
+  </div>
+</div>
+
+<script>
+// ============ STATE ============
+let data = JSON.parse(localStorage.getItem('yunus-data') || '{"sleep":[],"feed":[],"food":[],"play":[]}');
+let ingredients = JSON.parse(localStorage.getItem('yunus-ing') || '[]');
+
+function save() {
+  localStorage.setItem('yunus-data', JSON.stringify(data));
+}
+
+// ============ TABS ============
+function switchTab(name) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  event.currentTarget.classList.add('active');
+  document.getElementById('page-' + name).classList.add('active');
+  if(name === 'summary') renderSummary();
+  if(name === 'sleep') renderSleep();
+  if(name === 'feed') renderFeed();
+  if(name === 'food') { renderFood(); renderIngredientTags(); }
+  if(name === 'play') { renderPlay(); renderPlaySuggestions('all'); }
+}
+
+// ============ DATE ============
+function setDate() {
+  const now = new Date();
+  const days = ['الأحد','الاثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+  const months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+  document.getElementById('todayDate').textContent = `${days[now.getDay()]} ${now.getDate()} ${months[now.getMonth()]} ${now.getFullYear()}`;
+}
+
+function getNow() {
+  const now = new Date();
+  return `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}`;
+}
+
+// Set current time defaults
+window.onload = () => {
+  setDate();
+  const t = getNow();
+  ['sleep-start','sleep-end','feed-time','food-time','play-time'].forEach(id => {
+    const el = document.getElementById(id);
+    if(el) el.value = t;
+  });
+  renderSummary();
+  renderPlaySuggestions('all');
+};
+
+// ============ SLEEP ============
+function addSleep() {
+  const type = document.getElementById('sleep-type').value;
+  const start = document.getElementById('sleep-start').value;
+  const end = document.getElementById('sleep-end').value;
+  const note = document.getElementById('sleep-note').value;
+  if(!start || !end) return alert('من فضلك أدخلي وقت النوم والصحيان');
+  
+  const mins = timeDiff(start, end);
+  data.sleep.push({ id: Date.now(), type, start, end, mins, note, date: today() });
+  save();
+  document.getElementById('sleep-note').value = '';
+  renderSleep();
+  renderSummary();
+}
+
+function timeDiff(start, end) {
+  const [sh,sm] = start.split(':').map(Number);
+  let [eh,em] = end.split(':').map(Number);
+  let startM = sh*60+sm, endM = eh*60+em;
+  if(endM < startM) endM += 24*60;
+  return endM - startM;
+}
+
+function minsToText(m) {
+  const h = Math.floor(m/60), min = m%60;
+  if(h === 0) return `${min} دقيقة`;
+  if(min === 0) return `${h} ساعة`;
+  return `${h} ساعة ${min} دقيقة`;
+}
+
+function renderSleep() {
+  const list = document.getElementById('sleep-list');
+  const today_entries = data.sleep.filter(e => e.date === today());
+  if(!today_entries.length) { list.innerHTML = '<div class="empty-state"><div class="e-icon">😴</div>لا يوجد تسجيل بعد</div>'; }
+  else {
+    list.innerHTML = today_entries.map(e => `
+      <div class="entry">
+        <div class="entry-info">
+          <div class="entry-time">${e.type === 'قيلولة' ? '🌤️' : '🌙'} ${e.type} | ${e.start} - ${e.end}</div>
+          <div class="entry-detail">${minsToText(e.mins)}${e.note ? ' · ' + e.note : ''}</div>
+        </div>
+        <button class="entry-delete" onclick="deleteEntry('sleep',${e.id})">✕</button>
+      </div>`).join('');
+  }
+  // Update stats
+  const total = today_entries.reduce((s,e) => s + e.mins, 0);
+  const naps = today_entries.filter(e => e.type === 'قيلولة').length;
+  const nightMins = today_entries.filter(e => e.type === 'ليلي').reduce((s,e) => s + e.mins, 0);
+  document.getElementById('total-sleep-hours').textContent = (total/60).toFixed(1);
+  document.getElementById('nap-count').textContent = naps;
+  document.getElementById('night-sleep').textContent = (nightMins/60).toFixed(1);
+}
+
+// ============ FEED ============
+function addFeed() {
+  const time = document.getElementById('feed-time').value;
+  const duration = document.getElementById('feed-duration').value;
+  const side = document.getElementById('feed-side').value;
+  const note = document.getElementById('feed-note').value;
+  if(!time) return alert('من فضلك أدخلي الوقت');
+  data.feed.push({ id: Date.now(), time, duration: duration||'', side, note, date: today() });
+  save();
+  document.getElementById('feed-duration').value = '';
+  document.getElementById('feed-note').value = '';
+  renderFeed();
+  renderSummary();
+}
+
+function renderFeed() {
+  const list = document.getElementById('feed-list');
+  const today_entries = data.feed.filter(e => e.date === today());
+  if(!today_entries.length) { list.innerHTML = '<div class="empty-state"><div class="e-icon">🤱</div>لا يوجد تسجيل بعد</div>'; return; }
+  list.innerHTML = today_entries.map(e => `
+    <div class="entry feed-entry">
+      <div class="entry-info">
+        <div class="entry-time">🤱 ${e.time} · ${e.side}</div>
+        <div class="entry-detail">${e.duration ? e.duration + ' دقيقة' : ''}${e.note ? ' · ' + e.note : ''}</div>
+      </div>
+      <button class="entry-delete" onclick="deleteEntry('feed',${e.id})">✕</button>
+    </div>`).join('');
+}
+
+// ============ FOOD ============
+function addFood() {
+  const time = document.getElementById('food-time').value;
+  const name = document.getElementById('food-name').value;
+  const amount = document.getElementById('food-amount').value;
+  const note = document.getElementById('food-note').value;
+  if(!time || !name) return alert('من فضلك أدخلي الوقت واسم الوجبة');
+  data.food.push({ id: Date.now(), time, name, amount, note, date: today() });
+  save();
+  document.getElementById('food-name').value = '';
+  document.getElementById('food-note').value = '';
+  renderFood();
+  renderSummary();
+}
+
+function renderFood() {
+  const list = document.getElementById('food-list');
+  const today_entries = data.food.filter(e => e.date === today());
+  if(!today_entries.length) { list.innerHTML = '<div class="empty-state"><div class="e-icon">🥣</div>لا يوجد تسجيل بعد</div>'; return; }
+  list.innerHTML = today_entries.map(e => `
+    <div class="entry">
+      <div class="entry-info">
+        <div class="entry-time">🥣 ${e.time} · ${e.name}</div>
+        <div class="entry-detail">${e.amount}${e.note ? ' · ' + e.note : ''}</div>
+      </div>
+      <button class="entry-delete" onclick="deleteEntry('food',${e.id})">✕</button>
+    </div>`).join('');
+}
+
+// ============ PLAY ============
+function addPlay() {
+  const time = document.getElementById('play-time').value;
+  const name = document.getElementById('play-name').value;
+  const duration = document.getElementById('play-duration').value;
+  const note = document.getElementById('play-note').value;
+  if(!time || !name) return alert('من فضلك أدخلي الوقت واسم اللعبة');
+  data.play.push({ id: Date.now(), time, name, duration: duration||'', note, date: today() });
+  save();
+  document.getElementById('play-name').value = '';
+  document.getElementById('play-duration').value = '';
+  document.getElementById('play-note').value = '';
+  renderPlay();
+  renderSummary();
+}
+
+function renderPlay() {
+  const list = document.getElementById('play-list');
+  const today_entries = data.play.filter(e => e.date === today());
+  if(!today_entries.length) { list.innerHTML = '<div class="empty-state"><div class="e-icon">🧸</div>لا يوجد تسجيل بعد</div>'; return; }
+  list.innerHTML = today_entries.map(e => `
+    <div class="entry">
+      <div class="entry-info">
+        <div class="entry-time">🧸 ${e.time} · ${e.name}</div>
+        <div class="entry-detail">${e.duration ? e.duration + ' دقيقة' : ''}${e.note ? ' · ' + e.note : ''}</div>
+      </div>
+      <button class="entry-delete" onclick="deleteEntry('play',${e.id})">✕</button>
+    </div>`).join('');
+}
+
+// ============ INGREDIENTS ============
+function addIngredient() {
+  const val = document.getElementById('ing-input').value.trim();
+  if(!val) return;
+  if(!ingredients.includes(val)) { ingredients.push(val); localStorage.setItem('yunus-ing', JSON.stringify(ingredients)); }
+  document.getElementById('ing-input').value = '';
+  renderIngredientTags();
+}
+
+function removeIngredient(ing) {
+  ingredients = ingredients.filter(i => i !== ing);
+  localStorage.setItem('yunus-ing', JSON.stringify(ingredients));
+  renderIngredientTags();
+}
+
+function renderIngredientTags() {
+  const c = document.getElementById('ingredients-tags');
+  if(!ingredients.length) { c.innerHTML = '<span style="font-size:12px;color:var(--text-muted)">لا يوجد مكونات بعد</span>'; return; }
+  c.innerHTML = ingredients.map(ing => `
+    <div class="tag">${ing}<span class="tag-x" onclick="removeIngredient('${ing}')">×</span></div>`).join('');
+}
+
+// ============ MEAL SUGGESTIONS ============
+const allMeals = [
+  { name: 'هريسة البطاطس والجزر', desc: 'هريسة ناعمة مغذية غنية بالكربوهيدرات والفيتامينات', ing: ['بطاطس','جزر'], extra: 'زبدة أو زيت زيتون للنكهة' },
+  { name: 'بيض مسلوق مهروس', desc: 'غني بالبروتين، سهل الهضم ومناسب جداً لعمره', ing: ['بيض'], extra: 'مع شوية زبدة' },
+  { name: 'هريسة الكوسة والبطاطس', desc: 'خفيف على المعدة وغني بالمعادن', ing: ['كوسة','بطاطس'], extra: 'يمكن إضافة جبن قريش' },
+  { name: 'عصيدة الأرز باللبن', desc: 'وجبة مريحة وسهلة الهضم مثالية للفطار أو العشا', ing: ['أرز','لبن'], extra: 'شوية سكر أو تمر مهروس' },
+  { name: 'هريسة العدس الأحمر', desc: 'مصدر ممتاز للبروتين النباتي والحديد', ing: ['عدس'], extra: 'جزر أو بطاطس معاه' },
+  { name: 'هريسة الموز', desc: 'حلو طبيعي سريع التحضير وغني بالبوتاسيوم', ing: ['موز'], extra: 'يمكن إضافة لبن أو زبادي' },
+  { name: 'زبادي بالموز', desc: 'وجبة خفيفة غنية بالكالسيوم والبروبيوتيك', ing: ['زبادي','موز'], extra: '' },
+  { name: 'هريسة الفراخ بالجزر', desc: 'بروتين حيواني مهم لنموه مع خضار', ing: ['فراخ','جزر'], extra: 'يهرس ناعم جداً' },
+  { name: 'هريسة الكبدة بالبطاطس', desc: 'غنية جداً بالحديد والزنك، مهمة جداً لعمره', ing: ['كبدة','بطاطس'], extra: 'تطبخ كويس وتهرس ناعم' },
+  { name: 'عصيدة الشوفان باللبن', desc: 'إفطار مغذي وغني بالألياف والطاقة', ing: ['شوفان','لبن'], extra: 'مع موز أو تفاح مبشور' },
+  { name: 'هريسة التفاح والكمثرى', desc: 'مثالية لتخفيف الإمساك وحلوة الطعم', ing: ['تفاح','كمثرى'], extra: 'تطبخ وتهرس' },
+  { name: 'جبن قريش بالخيار', desc: 'وجبة خفيفة غنية بالبروتين والكالسيوم', ing: ['جبن قريش','خيار'], extra: 'يقطع صغير جداً أو يهرس' },
+  { name: 'هريسة البطاطا الحلوة', desc: 'غنية بالفيتامين أ وحلوة الطعم تحبها الأطفال', ing: ['بطاطا حلوة'], extra: 'مع شوية قرفة' },
+  { name: 'سمك أبيض مهروس', desc: 'غني بالأوميجا 3 المهم لتطور المخ', ing: ['سمك'], extra: 'مع بطاطس أو أرز' },
+  { name: 'هريسة البازلاء', desc: 'مصدر جيد للبروتين النباتي والحديد', ing: ['بازلاء'], extra: 'مع جزر أو بطاطس' },
+];
+
+function suggestMeals() {
+  const container = document.getElementById('meal-suggestions');
+  if(!ingredients.length) { container.innerHTML = '<p style="font-size:13px;color:var(--text-muted);margin-top:8px">أضيفي مكونات أولاً</p>'; return; }
+  
+  const ing_lower = ingredients.map(i => i.toLowerCase());
+  const matches = allMeals.filter(m => m.ing.some(i => ing_lower.some(ui => ui.includes(i) || i.includes(ui))));
+  
+  if(!matches.length) {
+    container.innerHTML = '<p style="font-size:13px;color:var(--text-muted);margin-top:8px">مفيش اقتراحات بالمكونات دي، جربي تضيفي حاجة زي: بطاطس، جزر، بيض، أرز...</p>';
+    return;
+  }
+  container.innerHTML = '<div class="section-header" style="margin-top:8px">وجبات مقترحة</div>' +
+    matches.map(m => `
+      <div class="meal-card">
+        <div class="meal-name">🍽️ ${m.name}</div>
+        <div class="meal-desc">${m.desc}</div>
+        <div class="meal-ingredients">المكونات: ${m.ing.join('، ')}${m.extra ? ' · ' + m.extra : ''}</div>
+      </div>`).join('');
+}
+
+// ============ PLAY SUGGESTIONS ============
+const allPlays = [
+  { name: 'الغميضة (كوكو)', desc: 'غطي وشك بإيدك وقولي "كوكو" وبعدين اظهري وابتسمي. يضحك وبيتعلم اللعبة وينتظر', type: 'إدراكي', tags: ['تفاعل','ذاكرة','ضحك'] },
+  { name: 'الطرق على الحلل', desc: 'حطيله حلة وملعقة خشب يطق عليها. يطور التناسق ويفرح بالأصوات', type: 'حسي', tags: ['موسيقى','حركة','استكشاف'] },
+  { name: 'الكرة المتدحرجة', desc: 'دحرجي كرة ليه وقوليله "هات" يدحرجها عليكِ. يتعلم التناوب والتفاعل', type: 'حركي', tags: ['حركة','تناسق','تفاعل'] },
+  { name: 'قراءة كتاب بالصور', desc: 'أريه كتاب ملون وسميلة الصور ببطء. يطور اللغة والتركيز', type: 'لغوي', tags: ['لغة','تركيز','تعلم'] },
+  { name: 'البناء والهدم بالمكعبات', desc: 'ابني برج من مكعبين وخليه يهده. الجزء المفضل عنده طبعاً الهدم 😄', type: 'إدراكي', tags: ['سبب ونتيجة','حركة','متعة'] },
+  { name: 'اللعب بالماء', desc: 'حوض صغير بماء دافي وألعاب بلاستيك. تجربة حسية ممتعة جداً', type: 'حسي', tags: ['حواس','استكشاف','هدوء'] },
+  { name: 'أغاني الأصابع', desc: 'مثل "أين أصبع الإبهام" مع تحريك أصابعه. يطور اللغة والتناسق الحركي', type: 'لغوي', tags: ['لغة','موسيقى','تفاعل'] },
+  { name: 'الزحف وراء الكرة', desc: 'دحرجي كرة أمامه وشجعيه يزحف ورايها. يطور الحركة والمثابرة', type: 'حركي', tags: ['زحف','حركة','نشاط'] },
+  { name: 'المرآة', desc: 'ودّيه قدام المرآة ووريه نفسه. هيبتسم وييجي ييلمس المرآة، تجربة ممتعة', type: 'إدراكي', tags: ['وعي ذاتي','فضول','متعة'] },
+  { name: 'إخفاء الألعاب', desc: 'غطي لعبة بطرحة قدامه وقوليله "فين؟" وشجعيه يشيل الطرحة', type: 'إدراكي', tags: ['ذاكرة','بحث','تحدي'] },
+  { name: 'الأغاني والتصفيق', desc: 'غني وصفقي وشجعيه يقلدك. بيحب الإيقاع ويبدأ يحرك جسمه', type: 'لغوي', tags: ['موسيقى','تقليد','بهجة'] },
+  { name: 'اللعب بالطعام', desc: 'في وقت الأكل خليه يمسك الأكل بإيده (فواكه ناعمة مقطعة). يطور المهارات الحركية الدقيقة', type: 'حسي', tags: ['لمس','استقلالية','تعلم'] },
+  { name: 'القصص البسيطة', desc: 'احكيله قصة قصيرة بأصوات مبالغ فيها. انتباهه هيكون ١٠٠٪', type: 'لغوي', tags: ['لغة','خيال','انتباه'] },
+  { name: 'الوقوف بالدعم', desc: 'ساعديه يقف جنب الكنبة أو الترابيزة ويتمشى جنبها. نشاط حركي مهم', type: 'حركي', tags: ['وقوف','توازن','نمو'] },
+];
+
+function filterPlay(type, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderPlaySuggestions(type);
+}
+
+function renderPlaySuggestions(type) {
+  const container = document.getElementById('play-suggestions');
+  if(!container) return;
+  const filtered = type === 'all' ? allPlays : allPlays.filter(p => p.type === type);
+  container.innerHTML = filtered.map(p => `
+    <div class="play-card">
+      <div class="play-name">🎮 ${p.name}</div>
+      <div class="play-desc">${p.desc}</div>
+      <div class="play-tags">${p.tags.map(t => `<span class="play-tag">${t}</span>`).join('')}</div>
+    </div>`).join('');
+}
+
+// ============ DELETE ============
+function deleteEntry(type, id) {
+  data[type] = data[type].filter(e => e.id !== id);
+  save();
+  if(type === 'sleep') renderSleep();
+  if(type === 'feed') renderFeed();
+  if(type === 'food') renderFood();
+  if(type === 'play') renderPlay();
+  renderSummary();
+}
+
+// ============ SUMMARY ============
+function renderSummary() {
+  const t = today();
+  const sleepMins = data.sleep.filter(e => e.date === t).reduce((s,e) => s + e.mins, 0);
+  document.getElementById('sum-sleep').textContent = (sleepMins/60).toFixed(1);
+  document.getElementById('sum-feed').textContent = data.feed.filter(e => e.date === t).length;
+  document.getElementById('sum-food').textContent = data.food.filter(e => e.date === t).length;
+  document.getElementById('sum-play').textContent = data.play.filter(e => e.date === t).length;
+
+  const recent = [];
+  ['sleep','feed','food','play'].forEach(type => {
+    data[type].filter(e => e.date === t).forEach(e => {
+      const time = type === 'sleep' ? e.start : e.time;
+      const icons = {sleep:'😴', feed:'🤱', food:'🥣', play:'🧸'};
+      const labels = {sleep: e.type, feed: `رضعة · ${e.side}`, food: e.name, play: e.name};
+      recent.push({ time, icon: icons[type], label: labels[type] });
+    });
+  });
+  recent.sort((a,b) => b.time.localeCompare(a.time));
+  
+  const container = document.getElementById('recent-entries');
+  if(!recent.length) { container.innerHTML = '<div class="empty-state"><div class="e-icon">✨</div>ابدئي بتسجيل يوم يونس!</div>'; return; }
+  container.innerHTML = recent.slice(0,6).map(e => `
+    <div class="entry">
+      <div class="entry-info">
+        <div class="entry-time">${e.icon} ${e.label}</div>
+        <div class="entry-detail">الساعة ${e.time}</div>
+      </div>
+    </div>`).join('');
+}
+
+function today() {
+  return new Date().toISOString().split('T')[0];
+}
+</script>
+</body>
+</html>
